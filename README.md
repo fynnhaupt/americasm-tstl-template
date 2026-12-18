@@ -39,6 +39,7 @@ A few files still point to this template. Change them for your resource:
 | `package.json`           | `name`, `description` and `repository.url`; set `version` to `0.0.0`            |
 | `.changeset/config.json` | `repo` in the `changelog` entry, as `owner/repository`, so changelog links work |
 | `src/ui/index.html`      | The page `<title>`                                                              |
+| `src/**/*`               | The `americasm-tstl-template` prefix of events, exports and `GlobalState` keys  |
 
 If the template came with a `CHANGELOG.md`, delete it, so your changelog starts with your first release.
 
@@ -68,6 +69,57 @@ Each script folder is a separate TypeScript project with only its own side's typ
 The scripts run as Lua, not JavaScript: use the AmericasM API and the language features TypeScriptToLua supports, not Node.js or browser APIs. See TypeScriptToLua's [caveats](https://typescripttolua.github.io/docs/caveats).
 
 If you add files the resource needs at runtime, list them in `resource.toml`. Its format is described in the [manifest docs](https://americasm.tech/docs#manifest).
+
+## Types
+
+### More SDK types
+
+Each `tsconfig.*.json` loads one entry of the type packages in `types`: `@americasm-sdk/tstl-types/client`, `/shared` or `/server` for the scripts, and `@americasm-sdk/ts-types/ui` for the NUI page. The packages have more entries, for example for the exports of built-in resources such as `americasm-admin`, and for resources that import `@americasm-lib`, `americasm-compat-fivem` or MySQL. When your resource needs one, add it next to the existing entry, in the tsconfig of each side that uses it:
+
+```json
+"types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/client/exports"]
+```
+
+The entries, and when to add each one, are listed in the package READMEs:
+
+- [`@americasm-sdk/tstl-types`](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#entries) for `tsconfig.client.json`, `tsconfig.shared.json` and `tsconfig.server.json`
+- [`@americasm-sdk/ts-types`](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/ts-types#entries) for `tsconfig.ui.json`
+
+### Your events, exports and GlobalState keys
+
+The SDK only knows AmericasM's own events and exports. Declare your resource's in the `.d.ts` files next to the scripts, so `AddEventHandler` types the handler's arguments, `exports['your-resource']` types its functions, and `GlobalState` types its values:
+
+| File                           | Declare here                                                  | Interface                | Seen by                |
+| ------------------------------ | ------------------------------------------------------------- | ------------------------ | ---------------------- |
+| `src/shared/events.d.ts`       | Events that shared scripts handle                             | `AmericasmSharedEvents`  | Client, shared, server |
+| `src/client/events.d.ts`       | Events that client scripts handle                             | `AmericasmClientEvents`  | Client                 |
+| `src/server/events.d.ts`       | Events that server scripts handle                             | `AmericasmServerEvents`  | Server                 |
+| `src/shared/exports.d.ts`      | Exports that shared scripts register                          | `AmericasmSharedExports` | Client, shared, server |
+| `src/client/exports.d.ts`      | Exports that client scripts register                          | `AmericasmClientExports` | Client                 |
+| `src/server/exports.d.ts`      | Exports that server scripts register                          | `AmericasmServerExports` | Server                 |
+| `src/shared/global-state.d.ts` | `GlobalState` keys your resource reads or writes, on any side | `AmericasmGlobalState`   | Client, shared, server |
+
+Declare each event or export once, by the side that handles or registers it, not by the side that triggers or calls it. For example, the server triggers `americasm-tstl-template:pong` and the client handles it, so it is declared in `src/client/events.d.ts`:
+
+```ts
+interface AmericasmClientEvents {
+  'americasm-tstl-template:pong': (this: void, reply: string, sentAt: number) => void;
+}
+```
+
+Exports are grouped by the resource name, which must match `name` in `resource.toml`:
+
+```ts
+interface AmericasmSharedExports {
+  'americasm-tstl-template': {
+    pong(this: void, text: string): string;
+  };
+}
+```
+
+Write `this: void` first in each function, so TypeScriptToLua calls it with `.` and not `:`. Other resources use the same event names and `GlobalState`, so prefix your names and keys with the resource name, and declare only your own. Other `GlobalState` keys stay `any`.
+
+The rules for each interface are in the `tstl-types` README: [`GlobalState`](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#globals), [event types](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#event-types) and [exports](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#exports).
 
 ## Development
 
