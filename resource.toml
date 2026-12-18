@@ -10,9 +10,9 @@ author = "Fynn Haupt <fynn.haupt2@gmail.com>"
 nui = true
 
 [scripts]
-shared = ["dist/shared/**/*.lua"]
-server = ["dist/server/**/*.lua"]
-client = ["dist/client/**/*.lua"]
+shared = ["dist/shared.lua"]
+server = ["dist/server.lua"]
+client = ["dist/client.lua"]
 
 [nui]
 page = "dist/ui/index.html"

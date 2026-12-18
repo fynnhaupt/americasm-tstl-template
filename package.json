@@ -14,7 +14,7 @@
     "dev:client": "tstl --watch -p tsconfig.client.json",
     "dev:shared": "tstl --watch -p tsconfig.shared.json",
     "dev:server": "tstl --watch -p tsconfig.server.json",
-    "build": "concurrently \"pnpm:build:*\"",
+    "build": "node scripts/clean.ts && concurrently \"pnpm:build:*\" && node scripts/pack.ts",
     "build:ui": "vite build",
     "build:client": "tstl -p tsconfig.client.json",
     "build:shared": "tstl -p tsconfig.shared.json",
