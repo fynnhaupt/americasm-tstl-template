@@ -1,5 +1,6 @@
-// Declared in `src/shared/exports.d.ts`.
-exports('greet', (name: string) => {
-  const greeting = GlobalState['americasm-tstl-template:greeting'] ?? 'Hello';
-  return `${greeting}, ${name}!`;
+// Declared in `src/shared/exports.d.ts`. The server answers pings with it; as a shared export,
+// client scripts can call it too.
+exports('pong', (text: string) => {
+  const word = GlobalState['americasm-tstl-template:pong'] ?? 'pong';
+  return text === 'ping' ? word : `${word}: ${text}`;
 });
