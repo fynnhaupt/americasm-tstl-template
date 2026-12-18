@@ -12,9 +12,19 @@ export default defineConfig([
   reactRefresh.configs.vite,
   {
     languageOptions: {
-      globals: globals.browser
+      globals: globals.browser,
+      parserOptions: {
+        projectService: {
+          allowDefaultProject: ['eslint.config.js']
+        },
+        tsconfigRootDir: import.meta.dirname
+      }
     },
-    rules: { '@typescript-eslint/no-unused-vars': 'warn' }
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/strict-boolean-expressions': 'error',
+      eqeqeq: 'error'
+    }
   },
   globalIgnores([
     'build/**',
