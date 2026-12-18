@@ -55,7 +55,7 @@
     "lint-staged": "^17.7.0",
     "lua-types": "^2.15.0",
     "prettier": "^3.10.3",
-    "typescript": "6.0.2",
+    "typescript": "7.0.2",
     "typescript-eslint": "^8.75.0",
     "typescript-to-lua": "^1.37.5",
     "vite": "^8.4.3",
