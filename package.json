@@ -23,6 +23,8 @@
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
     "format:fix": "prettier --write --ignore-unknown .",
+    "version-packages": "changeset version && node scripts/version.ts",
+    "publish-package": "pnpm lint && pnpm format && pnpm build && changeset publish",
     "prepare": "husky"
   },
   "dependencies": {
@@ -33,6 +35,8 @@
     "@americasm-sdk/ts-types": "^0.1.0-rc.2",
     "@americasm-sdk/tstl-types": "^0.1.0-rc.4",
     "@babel/core": "^7.29.19",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
     "@rolldown/plugin-babel": "^0.3.2",
     "@types/babel__core": "^7.20.5",
