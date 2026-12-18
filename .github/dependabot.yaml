@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'daily'
+    groups:
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+        update-types:
+          - major
+
+      americasm-sdk:
+        patterns: ['@americasm-sdk/ts-types', '@americasm-sdk/tstl-types']
+        update-types:
+          - major
+
+      minor-patch-prod:
+        dependency-type: 'production'
+        update-types:
+          - minor
+          - patch
+
+      minor-patch-dev:
+        dependency-type: 'development'
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      github-actions:
+        patterns: ['*']
