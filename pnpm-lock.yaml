@@ -193,11 +193,11 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@americasm-sdk/ts-types':
-        specifier: ^0.1.0-rc.2
-        version: 0.1.0-rc.2(@types/node@26.6.12)
+        specifier: ^0.1.0-rc.3
+        version: 0.1.0-rc.3(@types/node@26.6.12)
       '@americasm-sdk/tstl-types':
-        specifier: ^0.1.0-rc.4
-        version: 0.1.0-rc.4(@typescript-to-lua/language-extensions@1.19.0)(lua-types@2.15.0)
+        specifier: ^0.1.0-rc.5
+        version: 0.1.0-rc.5(@typescript-to-lua/language-extensions@1.19.0)(lua-types@2.15.0)
       '@babel/core':
         specifier: ^8.1.7
         version: 8.1.7
@@ -279,16 +279,16 @@ importers:
 
 packages:
 
-  '@americasm-sdk/ts-types@0.1.0-rc.2':
-    resolution: {integrity: sha512-C9SjxzJ7xjp2utoyCVRT+zRArt0juc15hwD3I5yGztGiaWi5M1LymJCMV6zQPJzfMw8kgc7jcfblaSCT5W4OVA==}
+  '@americasm-sdk/ts-types@0.1.0-rc.3':
+    resolution: {integrity: sha512-p4v6cATtGk4aq8AoNCSyzo5x6Gd92Xs0jVPqfgtQIP7q0GHitk3ZR4E3Cd6sv97OdpHc05On/vlK6vYaAKYRew==}
     peerDependencies:
       '@types/node': '>=22'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@americasm-sdk/tstl-types@0.1.0-rc.4':
-    resolution: {integrity: sha512-lYU8NxyAl7KBIMZwciwncouUZA9gFTdQ1kVEo1mjAiaHqYh5XUNbEnxPYH28Q/6Z8fkktr7zXeE397G9zYpl7g==}
+  '@americasm-sdk/tstl-types@0.1.0-rc.5':
+    resolution: {integrity: sha512-ti/p2+XJdBhI5Fc3q2C7UunVowf7ArBdnwcDZaBdnWI+NtxMa5RtkioXGPM82fJUT5p3kx1sxuffLdNxIEdqpQ==}
     peerDependencies:
       '@typescript-to-lua/language-extensions': ^1.19.0
       lua-types: ^2.15.0
@@ -1700,11 +1700,11 @@ packages:
 
 snapshots:
 
-  '@americasm-sdk/ts-types@0.1.0-rc.2(@types/node@26.6.12)':
+  '@americasm-sdk/ts-types@0.1.0-rc.3(@types/node@26.6.12)':
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@americasm-sdk/tstl-types@0.1.0-rc.4(@typescript-to-lua/language-extensions@1.19.0)(lua-types@2.15.0)':
+  '@americasm-sdk/tstl-types@0.1.0-rc.5(@typescript-to-lua/language-extensions@1.19.0)(lua-types@2.15.0)':
     dependencies:
       '@typescript-to-lua/language-extensions': 1.19.0
       lua-types: 2.15.0

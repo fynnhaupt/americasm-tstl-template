@@ -9,7 +9,7 @@
     "noEmit": true,
     "types": ["@americasm-sdk/tstl-types/shared"]
   },
-  "include": ["src/shared"],
+  "include": ["src/shared", "src/client/exports.d.ts", "src/server/exports.d.ts"],
   "tstl": {
     "luaTarget": "5.4",
     "luaLibImport": "require",
