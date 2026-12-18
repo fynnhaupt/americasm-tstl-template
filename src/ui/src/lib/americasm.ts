@@ -36,26 +36,39 @@ export class AmericasmNuiError extends Error {
   }
 }
 
+/** How `invokeClient` waits for the reply. */
+export interface AmericasmNuiCallOptions {
+  /** How long to wait for the reply before rejecting with reason `timeout`. Default 65 seconds. */
+  timeoutMs?: number;
+  /**
+   * Stops waiting for the reply when aborted: the call rejects with `signal.reason`, as `fetch`
+   * does. The handler in the client script still runs; its reply is ignored.
+   */
+  signal?: AbortSignal;
+}
+
 /**
- * The arguments after the callback name: `payload`, then `timeoutMs`. `payload` is optional when
+ * The arguments after the callback name: `payload`, then `options`. `payload` is optional when
  * `{}` fits it, as for a callback that declares none, the same rule as `AmericasmNuiCallback`.
  */
 export type AmericasmNuiArgs<Name extends AmericasmNuiCallbackName> =
   Record<string, never> extends AmericasmNuiPayload<Name>
-    ? [payload?: AmericasmNuiPayload<Name>, timeoutMs?: number]
-    : [payload: AmericasmNuiPayload<Name>, timeoutMs?: number];
+    ? [payload?: AmericasmNuiPayload<Name>, options?: AmericasmNuiCallOptions]
+    : [payload: AmericasmNuiPayload<Name>, options?: AmericasmNuiCallOptions];
 
 /**
  * Calls the handler that a client script registered with `RegisterNUICallback` and resolves with
  * what it passed to `cb`. Rejects with an `AmericasmNuiError` when the call fails, is refused or
- * gets no reply within `timeoutMs` (65 seconds by default): AmericasM waits up to 60 seconds for
- * `cb`, and a message over 64 KiB gets no reply at all. Outside the game it rejects at once with
- * reason `unavailable`.
+ * gets no reply within `options.timeoutMs` (65 seconds by default): AmericasM waits up to 60
+ * seconds for `cb`, and a message over 64 KiB gets no reply at all. Outside the game it rejects at
+ * once with reason `unavailable`. When `options.signal` aborts, it rejects with `signal.reason`.
  */
 export async function invokeClient<Name extends AmericasmNuiCallbackName>(
   name: Name,
-  ...[payload, timeoutMs = 65_000]: AmericasmNuiArgs<Name>
+  ...[payload, { timeoutMs = 65_000, signal } = {}]: AmericasmNuiArgs<Name>
 ): Promise<AmericasmNuiReplyData<Name>> {
+  signal?.throwIfAborted();
+
   // Outside the game the page is its own parent: posting to the NUI origin would only log an
   // origin mismatch, and the call would wait for a reply that never comes.
   if (window.parent === window) {
@@ -112,12 +125,19 @@ export async function invokeClient<Name extends AmericasmNuiCallbackName>(
       );
     }, timeoutMs);
 
+    const onAbort = () => {
+      cleanUp();
+      reject(signal?.reason);
+    };
+
     const cleanUp = () => {
       window.clearTimeout(timer);
       window.removeEventListener('message', onMessage);
+      signal?.removeEventListener('abort', onAbort);
     };
 
     window.addEventListener('message', onMessage);
+    signal?.addEventListener('abort', onAbort, { once: true });
 
     const message = { callback: name, reqId, payload: payload ?? {} } as AmericasmNuiCallback<Name>;
     window.parent.postMessage(message, NUI_ORIGIN);
@@ -131,8 +151,9 @@ export type AmericasmNuiResult<Name extends AmericasmNuiCallbackName> =
 
 /**
  * Like `invokeClient`, but resolves with `{ data, error }` instead of rejecting when the call
- * fails, is refused, times out or runs outside the game. Other errors, such as a payload that
- * can't be cloned, still reject: they are bugs in the page, not answers from the callback.
+ * fails, is refused, times out or runs outside the game. Other errors still reject: an aborted
+ * `signal` rejects with its reason, and a payload that can't be cloned is a bug in the page, not
+ * an answer from the callback.
  */
 export async function invokeClientSafe<Name extends AmericasmNuiCallbackName>(
   name: Name,
