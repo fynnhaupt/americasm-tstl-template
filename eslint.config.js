@@ -16,5 +16,11 @@ export default defineConfig([
     },
     rules: { '@typescript-eslint/no-unused-vars': 'warn' }
   },
-  globalIgnores(['build/**', 'dist/**', 'node_modules/**'])
+  globalIgnores([
+    'build/**',
+    'dist/**',
+    'node_modules/**',
+    '.agents/skills/**',
+    '.claude/skills/**'
+  ])
 ]);

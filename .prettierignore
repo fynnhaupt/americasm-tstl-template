@@ -40,3 +40,7 @@ yarn-error.log*
 
 # eslint
 .eslintcache
+
+# vendored agent skills
+/.agents/skills
+/.claude/skills
