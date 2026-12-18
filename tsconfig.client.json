@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/TypeScriptToLua/TypeScriptToLua/master/tsconfig-schema.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "types": ["@americasm-sdk/tstl-types/client"]
+  },
+  "include": ["src/client"],
+  "tstl": {
+    "luaTarget": "5.4",
+    "luaLibImport": "require",
+    "luaBundle": "dist/client/main.lua",
+    "luaBundleEntry": "src/client/main.ts"
+  }
+}
