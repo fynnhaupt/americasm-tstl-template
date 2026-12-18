@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import viteLogo from './assets/vite.svg';
-import { nuiQueryOptions } from './lib/query';
+import { clientQueryOptions } from './lib/query';
 
 function App() {
-  const lastRoundTrip = useQuery(nuiQueryOptions('americasm-tstl-template:getLastRoundTrip'));
+  const lastRoundTrip = useQuery(clientQueryOptions('americasm-tstl-template:getLastRoundTrip'));
 
   return (
     <section className="get-started">
