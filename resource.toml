@@ -1,0 +1,20 @@
+# Further information about this file are on https://americasm.tech/docs#manifest
+
+[resource]
+api_version = 2
+name = "americasm-tstl-template"
+version = "0.0.0"
+author = "Fynn Haupt <fynn.haupt2@gmail.com>"
+
+[capabilities]
+nui = true
+
+[scripts]
+shared = ["dist/shared/**/*.lua"]
+server = ["dist/server/**/*.lua"]
+client = ["dist/client/**/*.lua"]
+
+[nui]
+page = "dist/ui/index.html"
+cursor_allowed = true
+files = ["dist/ui/**/*"]
