@@ -1,0 +1,49 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  changesets-deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      packages: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: 'pnpm'
+      - run: pnpm install
+      - id: changesets
+        uses: changesets/action@v2
+        with:
+          version-script: pnpm version-packages
+          publish-script: pnpm publish-package
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # publish-package already built the resource into build/; zip it under a folder named like the resource
+      - if: steps.changesets.outputs.published == 'true'
+        run: |
+          mv build "$name"
+          zip -r "$name.zip" "$name"
+        env:
+          name: ${{ fromJSON(steps.changesets.outputs.published-packages)[0].name }}
+      # changesets tags single-package repos as v<version>; it skips the GitHub release when CHANGELOG.md has no entry
+      - if: steps.changesets.outputs.published == 'true'
+        run: |
+          gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --verify-tag --generate-notes
+          gh release upload "$tag" "$name.zip" --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: ${{ fromJSON(steps.changesets.outputs.published-packages)[0].name }}
+          tag: v${{ fromJSON(steps.changesets.outputs.published-packages)[0].version }}

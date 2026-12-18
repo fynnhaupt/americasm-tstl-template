@@ -14,7 +14,7 @@ Types come from the [AmericasM SDK](https://github.com/fynnhaupt/americasm-sdk):
 Requires [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io).
 
 1. Create your repository from this template, or clone it.
-2. Set your resource's name, version and author in `resource.toml`, and its name and description in `package.json`.
+2. Make it yours, as described in [Using this template](#using-this-template).
 3. Install the dependencies:
 
    ```sh
@@ -28,6 +28,29 @@ Requires [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io).
    ```
 
 The finished resource is in `build/`.
+
+## Using this template
+
+A few files still point to this template. Change them for your resource:
+
+| File                     | What to change                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `resource.toml`          | `name` and `author` of your resource; the version is set on each release        |
+| `package.json`           | `name`, `description` and `repository.url`; set `version` to `0.0.0`            |
+| `.changeset/config.json` | `repo` in the `changelog` entry, as `owner/repository`, so changelog links work |
+| `src/ui/index.html`      | The page `<title>`                                                              |
+
+If the template came with a `CHANGELOG.md`, delete it, so your changelog starts with your first release.
+
+For releases, let GitHub Actions open pull requests: in your repository, go to **Settings → Actions → General** and turn on **Allow GitHub Actions to create and approve pull requests**.
+
+## Releases
+
+Releases are made with [Changesets](https://github.com/changesets/changesets):
+
+1. With each change, run `pnpm changeset`, pick the bump and describe the change. Commit the file it adds to `.changeset/`.
+2. When it lands on `main`, the Deploy workflow opens a "Version Packages" pull request that raises the version in `package.json` and `resource.toml` and writes `CHANGELOG.md`.
+3. When you merge that pull request, the workflow lints, builds, tags `v<version>` and attaches the packed resource to the GitHub release as `<name>.zip`.
 
 ## Layout
 

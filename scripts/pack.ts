@@ -4,8 +4,8 @@ import { basename, join, resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const outDir = join(root, 'build');
 
-// Always copied from the project root, any case / extension (like npm does).
-const ALWAYS_INCLUDED = /^(readme|license|licence)(\..*)?$/i;
+// Always copied from the project root, any case / extension (like npm does, plus the changelog).
+const ALWAYS_INCLUDED = /^(readme|license|licence|changelog)(\..*)?$/i;
 
 // Never copied (npm's always-ignored VCS folders and junk files).
 const IGNORED_NAMES = new Set([
