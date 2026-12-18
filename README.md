@@ -89,15 +89,16 @@ The entries, and when to add each one, are listed in the package READMEs:
 
 The SDK only knows AmericasM's own events and exports. Declare your resource's in the `.d.ts` files next to the scripts, so `AddEventHandler` types the handler's arguments, `exports['your-resource']` types its functions, and `GlobalState` types its values:
 
-| File                           | Declare here                                                  | Interface                | Seen by                |
-| ------------------------------ | ------------------------------------------------------------- | ------------------------ | ---------------------- |
-| `src/shared/events.d.ts`       | Events that shared scripts handle                             | `AmericasmSharedEvents`  | Client, shared, server |
-| `src/client/events.d.ts`       | Events that client scripts handle                             | `AmericasmClientEvents`  | Client                 |
-| `src/server/events.d.ts`       | Events that server scripts handle                             | `AmericasmServerEvents`  | Server                 |
-| `src/shared/exports.d.ts`      | Exports that shared scripts register                          | `AmericasmSharedExports` | Client, shared, server |
-| `src/client/exports.d.ts`      | Exports that client scripts register                          | `AmericasmClientExports` | Client                 |
-| `src/server/exports.d.ts`      | Exports that server scripts register                          | `AmericasmServerExports` | Server                 |
-| `src/shared/global-state.d.ts` | `GlobalState` keys your resource reads or writes, on any side | `AmericasmGlobalState`   | Client, shared, server |
+| File                            | Declare here                                                  | Interface                | Seen by                |
+| ------------------------------- | ------------------------------------------------------------- | ------------------------ | ---------------------- |
+| `src/shared/events.d.ts`        | Events that shared scripts handle                             | `AmericasmSharedEvents`  | Client, shared, server |
+| `src/client/events.d.ts`        | Events that client scripts handle                             | `AmericasmClientEvents`  | Client                 |
+| `src/server/events.d.ts`        | Events that server scripts handle                             | `AmericasmServerEvents`  | Server                 |
+| `src/shared/exports.d.ts`       | Exports that shared scripts register                          | `AmericasmSharedExports` | Client, shared, server |
+| `src/client/exports.d.ts`       | Exports that client scripts register                          | `AmericasmClientExports` | Client                 |
+| `src/server/exports.d.ts`       | Exports that server scripts register                          | `AmericasmServerExports` | Server                 |
+| `src/shared/global-state.d.ts`  | `GlobalState` keys your resource reads or writes, on any side | `AmericasmGlobalState`   | Client, shared, server |
+| `src/client/nui-callbacks.d.ts` | NUI callbacks that client scripts register for the NUI page   | `AmericasmNuiCallbacks`  | Client, NUI page       |
 
 Declare each event or export once, by the side that handles or registers it, not by the side that triggers or calls it. For example, the server triggers `americasm-tstl-template:pong` and the client handles it, so it is declared in `src/client/events.d.ts`:
 
@@ -117,9 +118,17 @@ interface AmericasmSharedExports {
 }
 ```
 
+NUI callbacks have a `payload`, what the page sends and the handler gets as `data`, and a `reply`, what the handler passes to `cb`. Leave out `payload` when the page sends nothing. `tsconfig.ui.json` includes `src/client/nui-callbacks.d.ts` too, so `RegisterNUICallback` in the client and `AmericasmNuiCallback` and `AmericasmNuiReply` in the page share the same types:
+
+```ts
+interface AmericasmNuiCallbacks {
+  'americasm-tstl-template:getLastRoundTrip': { reply: { roundTrip?: number } };
+}
+```
+
 Write `this: void` first in each function, so TypeScriptToLua calls it with `.` and not `:`. Other resources use the same event names and `GlobalState`, so prefix your names and keys with the resource name, and declare only your own. Other `GlobalState` keys stay `any`.
 
-The rules for each interface are in the `tstl-types` README: [`GlobalState`](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#globals), [event types](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#event-types) and [exports](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#exports).
+The rules for each interface are in the `tstl-types` README: [`GlobalState`](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#globals), [event types](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#event-types), [NUI callbacks](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#nui-callbacks) and [exports](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#exports).
 
 ## Development
 

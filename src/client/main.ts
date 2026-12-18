@@ -16,5 +16,10 @@ AddEventHandler('americasm-tstl-template:pong', (reply, sentAt) => {
 // Declared in `src/client/exports.d.ts`.
 exports('getLastRoundTrip', () => lastRoundTrip);
 
+// Declared in `src/client/nui-callbacks.d.ts`, which the NUI page includes too.
+RegisterNUICallback('americasm-tstl-template:getLastRoundTrip', (_data, cb) => {
+  cb({ roundTrip: lastRoundTrip });
+});
+
 // Makes this file a module, so TypeScriptToLua keeps its top-level variables local in Lua.
 export {};
