@@ -143,7 +143,7 @@ useEffect(
 );
 ```
 
-Pass the entries through the define type of each interface, as above: `AmericasmDefineEvents`, `AmericasmDefineExports`, `AmericasmDefineNuiCallbacks`, `AmericasmDefineNuiMessages` and `AmericasmDefineGlobalState`. It reports an entry with the wrong shape at its declaration, such as a misspelled `payload`, a handler without `this: void` or a `GlobalState` key that isn't optional. Without it, such an entry compiles and only gives wrong types. The check doesn't run where `skipLibCheck` is on, so the client, shared, server and UI tsconfigs leave it off.
+Pass the entries through the define type of each interface, as above: `AmericasmDefineEvents`, `AmericasmDefineExports`, `AmericasmDefineNuiCallbacks`, `AmericasmDefineNuiMessages` and `AmericasmDefineGlobalState`. It reports an entry with the wrong shape at its declaration, such as a misspelled `payload`, a handler without `this: void` or a `GlobalState` key that isn't optional. Without it, such an entry compiles and only gives wrong types. The check doesn't run where `skipLibCheck` is on, so the client, shared and server tsconfigs leave it off. `tsconfig.ui.json` keeps Vite's default `skipLibCheck: true`; the client build checks `nui-callbacks.d.ts` and `ui-messages.d.ts` instead.
 
 Write `this: void` first in each function, so TypeScriptToLua calls it with `.` and not `:`. Other resources use the same event names and `GlobalState`, so prefix your names and keys with the resource name, and declare only your own. Other `GlobalState` keys stay `any`.
 
