@@ -26,6 +26,16 @@ export default defineConfig([
       eqeqeq: 'error'
     }
   },
+  {
+    // The declaration files extend the SDK's interfaces as `interface X extends AmericasmDefine…<{ … }> {}`.
+    files: ['src/*/types/*.d.ts'],
+    rules: {
+      '@typescript-eslint/no-empty-object-type': [
+        'error',
+        { allowInterfaces: 'with-single-extends' }
+      ]
+    }
+  },
   globalIgnores([
     'build/**',
     'dist/**',
