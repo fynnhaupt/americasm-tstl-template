@@ -196,11 +196,11 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@americasm-sdk/ts-types':
-        specifier: ^0.1.0-rc.9
-        version: 0.1.0-rc.9(@types/node@26.6.12)
+        specifier: ^0.1.0-rc.10
+        version: 0.1.0-rc.10
       '@americasm-sdk/tstl-types':
-        specifier: ^1.0.0-rc.11
-        version: 1.0.0-rc.11(@typescript-to-lua/language-extensions@1.19.0)(lua-types@2.15.0)
+        specifier: ^1.0.0-rc.12
+        version: 1.0.0-rc.12(@typescript-to-lua/language-extensions@1.19.0)
       '@babel/core':
         specifier: ^8.1.7
         version: 8.1.7
@@ -258,9 +258,6 @@ importers:
       lint-staged:
         specifier: ^17.7.0
         version: 17.7.0
-      lua-types:
-        specifier: ^2.15.0
-        version: 2.15.0
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -282,19 +279,13 @@ importers:
 
 packages:
 
-  '@americasm-sdk/ts-types@0.1.0-rc.9':
-    resolution: {integrity: sha512-Q5W/4GTb5qIkmlhojgc89B12SO4QNXdhDKwZBlYJiBzR4n7EyoMClgU8qPzmFPFIJ0oB6ocbXfq8PtAsAWJ+wA==}
-    peerDependencies:
-      '@types/node': '>=22'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
+  '@americasm-sdk/ts-types@0.1.0-rc.10':
+    resolution: {integrity: sha512-SDz+qD8yYxLEvilohqY5yL/KtLW3pJSGMn7NR1iS7EuFbJAuZTBSe9IdSHYP35DSVfuOmKm6hHurzUaYDYdDSg==}
 
-  '@americasm-sdk/tstl-types@1.0.0-rc.11':
-    resolution: {integrity: sha512-/D1U00u+q5GdIrGOZjC3RqEIJBpWjDKUFfSjNQW+0NVZUqREda5Layw2RQlS2N0oEdO65StP/boOWp6RU/1ijg==}
+  '@americasm-sdk/tstl-types@1.0.0-rc.12':
+    resolution: {integrity: sha512-Ilp4X3dUv858POMdYSuwBLgKR9SliLAVOcFqWdnwvP8pW8/lwBgQG2sXEDVQcavaAw7EohSg4CJkVWSYF021mQ==}
     peerDependencies:
       '@typescript-to-lua/language-extensions': ^1.19.0
-      lua-types: ^2.15.0
 
   '@babel/code-frame@7.29.17':
     resolution: {integrity: sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA==}
@@ -1344,9 +1335,6 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lua-types@2.15.0:
-    resolution: {integrity: sha512-+4nl/uctF00RGx4+q2GFz5W0zzzrsxwMhZlg6NAPIQKlISKIFo7jSXkISgTgmUtSAb3s937tVw2xSsrRXLt/cw==}
-
   minimatch@11.0.13:
     resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
     engines: {node: 20 || >=22}
@@ -1715,14 +1703,11 @@ packages:
 
 snapshots:
 
-  '@americasm-sdk/ts-types@0.1.0-rc.9(@types/node@26.6.12)':
-    optionalDependencies:
-      '@types/node': 26.6.12
+  '@americasm-sdk/ts-types@0.1.0-rc.10': {}
 
-  '@americasm-sdk/tstl-types@1.0.0-rc.11(@typescript-to-lua/language-extensions@1.19.0)(lua-types@2.15.0)':
+  '@americasm-sdk/tstl-types@1.0.0-rc.12(@typescript-to-lua/language-extensions@1.19.0)':
     dependencies:
       '@typescript-to-lua/language-extensions': 1.19.0
-      lua-types: 2.15.0
 
   '@babel/code-frame@7.29.17':
     dependencies:
@@ -2796,8 +2781,6 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
-
-  lua-types@2.15.0: {}
 
   minimatch@11.0.13:
     dependencies:

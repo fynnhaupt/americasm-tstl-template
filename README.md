@@ -104,35 +104,35 @@ The SDK only knows AmericasM's own events and exports. Declare your resource's i
 Declare each event or export once, by the side that handles or registers it, not by the side that triggers or calls it. For example, the server triggers `americasm-tstl-template:pong` and the client handles it, so it is declared in `src/client/types/events.d.ts`:
 
 ```ts
-interface AmericasmClientEvents {
+interface AmericasmClientEvents extends AmericasmDefineEvents<{
   'americasm-tstl-template:pong': (this: void, reply: string, sentAt: number) => void;
-}
+}> {}
 ```
 
 Exports are grouped by the resource name, which must match `name` in `resource.toml`:
 
 ```ts
-interface AmericasmSharedExports {
+interface AmericasmSharedExports extends AmericasmDefineExports<{
   'americasm-tstl-template': {
     pong(this: void, text: string): string;
   };
-}
+}> {}
 ```
 
 NUI callbacks have a `payload`, what the page sends and the handler gets as `data`, and a `reply`, what the handler passes to `cb`. Leave out `payload` when the page sends nothing. `tsconfig.ui.json` includes `src/client/types/nui-callbacks.d.ts` too, so `RegisterNUICallback` in the client and `AmericasmNuiCallback` and `AmericasmNuiReply` in the page share the same types:
 
 ```ts
-interface AmericasmNuiCallbacks {
+interface AmericasmNuiCallbacks extends AmericasmDefineNuiCallbacks<{
   'americasm-tstl-template:getLastRoundTrip': { reply: { roundTrip?: number } };
-}
+}> {}
 ```
 
 Messages are declared by `type`: each entry is the message's `data`, and the message is `{ type, data }`. The same messages cover `SendNUIMessage`, `SendLoadingScreenMessage` and `SendDuiMessage`. `tsconfig.ui.json` includes `src/client/types/ui-messages.d.ts` too, so `SendNUIMessage` in the client takes only declared messages, and `onClient` in the page knows each message's `data`:
 
 ```ts
-interface AmericasmNuiMessages {
+interface AmericasmNuiMessages extends AmericasmDefineNuiMessages<{
   'americasm-tstl-template:roundTripChanged': undefined;
-}
+}> {}
 ```
 
 ```ts
@@ -142,6 +142,8 @@ useEffect(
   []
 );
 ```
+
+Pass the entries through the define type of each interface, as above: `AmericasmDefineEvents`, `AmericasmDefineExports`, `AmericasmDefineNuiCallbacks`, `AmericasmDefineNuiMessages` and `AmericasmDefineGlobalState`. It reports an entry with the wrong shape at its declaration, such as a misspelled `payload`, a handler without `this: void` or a `GlobalState` key that isn't optional. Without it, such an entry compiles and only gives wrong types. The check doesn't run where `skipLibCheck` is on, so the client, shared, server and UI tsconfigs leave it off.
 
 Write `this: void` first in each function, so TypeScriptToLua calls it with `.` and not `:`. Other resources use the same event names and `GlobalState`, so prefix your names and keys with the resource name, and declare only your own. Other `GlobalState` keys stay `any`.
 
