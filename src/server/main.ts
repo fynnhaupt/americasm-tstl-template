@@ -1,8 +1,8 @@
-// Typed in `src/shared/global-state.d.ts`.
+// Typed in `src/shared/types/global-state.d.ts`.
 GlobalState['americasm-tstl-template:pong'] = 'pong';
 
 // Ping pong: a client sends a ping, the server answers it with the shared `pong` export.
-// The event is typed in `src/server/events.d.ts`.
+// The event is typed in `src/server/types/events.d.ts`.
 let pingsAnswered = 0;
 
 RegisterNetEvent('americasm-tstl-template:ping');
@@ -16,7 +16,7 @@ AddEventHandler('americasm-tstl-template:ping', (text, sentAt) => {
   TriggerClientEvent('americasm-tstl-template:pong', source, reply, sentAt);
 });
 
-// Declared in `src/server/exports.d.ts`.
+// Declared in `src/server/types/exports.d.ts`.
 exports('getPingsAnswered', () => pingsAnswered);
 
 // Makes this file a module, so TypeScriptToLua keeps its top-level variables local in Lua.

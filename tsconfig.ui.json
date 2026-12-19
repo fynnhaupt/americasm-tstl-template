@@ -21,5 +21,9 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/ui/src", "src/client/nui-callbacks.d.ts", "src/client/ui-messages.d.ts"]
+  "include": [
+    "src/ui/src",
+    "src/client/types/nui-callbacks.d.ts",
+    "src/client/types/ui-messages.d.ts"
+  ]
 }

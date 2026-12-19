@@ -9,7 +9,12 @@
     "noEmit": true,
     "types": ["@americasm-sdk/tstl-types/client"]
   },
-  "include": ["src/client", "src/shared/*.d.ts"],
+  "include": [
+    "src/client",
+    "src/shared/types/events.d.ts",
+    "src/shared/types/exports.d.ts",
+    "src/shared/types/global-state.d.ts"
+  ],
   "tstl": {
     "luaTarget": "5.4",
     "luaLibImport": "require",

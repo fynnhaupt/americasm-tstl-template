@@ -16,9 +16,9 @@ There are no tests.
 
 ## Layout
 
-- `src/client/` — client script, entry `main.ts`, bundled to `dist/client.lua`
-- `src/shared/` — shared script, entry `main.ts`, bundled to `dist/shared.lua`
-- `src/server/` — server script, entry `main.ts`, bundled to `dist/server.lua`
+- `src/client/` — client script, entry `main.ts`, bundled to `dist/client.lua`; its declaration files are in `src/client/types/`
+- `src/shared/` — shared script, entry `main.ts`, bundled to `dist/shared.lua`; its declaration files are in `src/shared/types/`
+- `src/server/` — server script, entry `main.ts`, bundled to `dist/server.lua`; its declaration files are in `src/server/types/`
 - `src/ui/` — NUI page (Vite root), built to `dist/ui/`
 - `scripts/` — Node build helpers: `clean.ts` removes `dist/`, `pack.ts` copies `dist/`, `resource.toml`, README and license into `build/`
 - `resource.toml` — the resource manifest; see https://americasm.tech/docs#manifest
