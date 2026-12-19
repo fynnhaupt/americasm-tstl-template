@@ -33,8 +33,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@americasm-sdk/ts-types": "^0.1.0-rc.6",
-    "@americasm-sdk/tstl-types": "^1.0.0-rc.8",
+    "@americasm-sdk/ts-types": "^0.1.0-rc.9",
+    "@americasm-sdk/tstl-types": "^1.0.0-rc.11",
     "@babel/core": "^8.1.7",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",

@@ -7,8 +7,9 @@ let pingsAnswered = 0;
 
 RegisterNetEvent('americasm-tstl-template:ping');
 AddEventHandler('americasm-tstl-template:ping', (text, sentAt) => {
-  // A client can send anything: check the arguments before you use them.
-  if (typeof text !== 'string' || typeof sentAt !== 'number') return;
+  // A client can send anything: check the arguments before you use them. `source` is set for every
+  // net event; the check narrows its type, which is `undefined` before the first handler.
+  if (typeof text !== 'string' || typeof sentAt !== 'number' || source === undefined) return;
 
   pingsAnswered += 1;
   const reply = exports['americasm-tstl-template'].pong(text);

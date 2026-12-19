@@ -11,6 +11,9 @@ RegisterNetEvent('americasm-tstl-template:pong');
 AddEventHandler('americasm-tstl-template:pong', (reply, sentAt) => {
   lastRoundTrip = GetGameTimer() - sentAt;
   print(`${reply} (${lastRoundTrip} ms)`);
+
+  // Declared in `src/client/ui-messages.d.ts`, which the NUI page includes too.
+  SendNUIMessage({ type: 'americasm-tstl-template:roundTripChanged' });
 });
 
 // Declared in `src/client/exports.d.ts`.
