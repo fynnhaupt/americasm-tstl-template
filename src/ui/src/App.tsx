@@ -1,9 +1,24 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import viteLogo from './assets/vite.svg';
+import { onClient } from './lib/americasm';
 import { clientQueryOptions } from './lib/query';
 
+const lastRoundTripOptions = clientQueryOptions('americasm-tstl-template:getLastRoundTrip');
+
 function App() {
-  const lastRoundTrip = useQuery(clientQueryOptions('americasm-tstl-template:getLastRoundTrip'));
+  const queryClient = useQueryClient();
+  const lastRoundTrip = useQuery(lastRoundTripOptions);
+
+  // The client tells the page when the round trip changes, with a message declared in
+  // `src/client/ui-messages.d.ts`: ask for it again, so the page shows it at once.
+  useEffect(
+    () =>
+      onClient('americasm-tstl-template:roundTripChanged', () => {
+        void queryClient.invalidateQueries({ queryKey: lastRoundTripOptions.queryKey });
+      }),
+    [queryClient]
+  );
 
   return (
     <section className="get-started">

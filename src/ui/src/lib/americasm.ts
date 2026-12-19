@@ -167,3 +167,28 @@ export async function invokeClientSafe<Name extends AmericasmNuiCallbackName>(
     throw error;
   }
 }
+
+/** A message type that client scripts send, as declared in `AmericasmNuiMessages`. */
+export type AmericasmNuiMessageType = keyof AmericasmNuiMessages & string;
+
+/**
+ * Calls `handler` with the `data` of each message of `type` that a client script sends with
+ * `SendNUIMessage`. Messages from elsewhere and replies to NUI callbacks are skipped. Returns a
+ * function that stops listening, so it fits a `useEffect` as is.
+ */
+export function onClient<Type extends AmericasmNuiMessageType>(
+  type: Type,
+  handler: (data: AmericasmNuiMessages[Type]) => void
+): () => void {
+  const onMessage = (event: MessageEvent<unknown>) => {
+    if (event.source !== window.parent) return;
+    const message = event.data as { type?: unknown; data?: unknown; __nuiReply?: unknown } | null;
+    if (typeof message !== 'object' || message === null) return;
+    if (message.__nuiReply === true || message.type !== type) return;
+
+    handler(message.data as AmericasmNuiMessages[Type]);
+  };
+
+  window.addEventListener('message', onMessage);
+  return () => window.removeEventListener('message', onMessage);
+}

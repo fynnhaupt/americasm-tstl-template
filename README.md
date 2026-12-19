@@ -99,6 +99,7 @@ The SDK only knows AmericasM's own events and exports. Declare your resource's i
 | `src/server/exports.d.ts`       | Exports that server scripts register                          | `AmericasmServerExports` | Server                 |
 | `src/shared/global-state.d.ts`  | `GlobalState` keys your resource reads or writes, on any side | `AmericasmGlobalState`   | Client, shared, server |
 | `src/client/nui-callbacks.d.ts` | NUI callbacks that client scripts register for the NUI page   | `AmericasmNuiCallbacks`  | Client, NUI page       |
+| `src/client/ui-messages.d.ts`   | Messages client scripts send to their pages                   | `AmericasmNuiMessages`   | Client, NUI page       |
 
 Declare each event or export once, by the side that handles or registers it, not by the side that triggers or calls it. For example, the server triggers `americasm-tstl-template:pong` and the client handles it, so it is declared in `src/client/events.d.ts`:
 
@@ -126,9 +127,25 @@ interface AmericasmNuiCallbacks {
 }
 ```
 
+Messages are declared by `type`: each entry is the message's `data`, and the message is `{ type, data }`. The same messages cover `SendNUIMessage`, `SendLoadingScreenMessage` and `SendDuiMessage`. `tsconfig.ui.json` includes `src/client/ui-messages.d.ts` too, so `SendNUIMessage` in the client takes only declared messages, and `onClient` in the page knows each message's `data`:
+
+```ts
+interface AmericasmNuiMessages {
+  'americasm-tstl-template:roundTripChanged': undefined;
+}
+```
+
+```ts
+// Returns a function that stops listening, so it fits a `useEffect` as is.
+useEffect(
+  () => onClient('americasm-tstl-template:roundTripChanged', () => void lastRoundTrip.refetch()),
+  []
+);
+```
+
 Write `this: void` first in each function, so TypeScriptToLua calls it with `.` and not `:`. Other resources use the same event names and `GlobalState`, so prefix your names and keys with the resource name, and declare only your own. Other `GlobalState` keys stay `any`.
 
-The rules for each interface are in the `tstl-types` README: [`GlobalState`](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#globals), [event types](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#event-types), [NUI callbacks](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#nui-callbacks) and [exports](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#exports).
+The rules for each interface are in the `tstl-types` README: [`GlobalState`](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#globals), [event types](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#event-types), [NUI callbacks](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#nui-callbacks), [messages](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#messages) and [exports](https://github.com/fynnhaupt/americasm-sdk/tree/main/packages/tstl-types#exports).
 
 ## Development
 
