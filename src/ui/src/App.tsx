@@ -11,7 +11,7 @@ function App() {
   const lastRoundTrip = useQuery(lastRoundTripOptions);
 
   // The client tells the page when the round trip changes, with a message declared in
-  // `src/client/ui-messages.d.ts`: ask for it again, so the page shows it at once.
+  // `src/client/types/ui-messages.d.ts`: ask for it again, so the page shows it at once.
   useEffect(
     () =>
       onClient('americasm-tstl-template:roundTripChanged', () => {

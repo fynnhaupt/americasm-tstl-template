@@ -87,21 +87,21 @@ The entries, and when to add each one, are listed in the package READMEs:
 
 ### Your events, exports and GlobalState keys
 
-The SDK only knows AmericasM's own events and exports. Declare your resource's in the `.d.ts` files next to the scripts, so `AddEventHandler` types the handler's arguments, `exports['your-resource']` types its functions, and `GlobalState` types its values:
+The SDK only knows AmericasM's own events and exports. Declare your resource's in the `.d.ts` files in each side's `types` folder, so `AddEventHandler` types the handler's arguments, `exports['your-resource']` types its functions, and `GlobalState` types its values:
 
-| File                            | Declare here                                                  | Interface                | Seen by                |
-| ------------------------------- | ------------------------------------------------------------- | ------------------------ | ---------------------- |
-| `src/shared/events.d.ts`        | Events that shared scripts handle                             | `AmericasmSharedEvents`  | Client, shared, server |
-| `src/client/events.d.ts`        | Events that client scripts handle                             | `AmericasmClientEvents`  | Client                 |
-| `src/server/events.d.ts`        | Events that server scripts handle                             | `AmericasmServerEvents`  | Server                 |
-| `src/shared/exports.d.ts`       | Exports that shared scripts register                          | `AmericasmSharedExports` | Client, shared, server |
-| `src/client/exports.d.ts`       | Exports that client scripts register                          | `AmericasmClientExports` | Client                 |
-| `src/server/exports.d.ts`       | Exports that server scripts register                          | `AmericasmServerExports` | Server                 |
-| `src/shared/global-state.d.ts`  | `GlobalState` keys your resource reads or writes, on any side | `AmericasmGlobalState`   | Client, shared, server |
-| `src/client/nui-callbacks.d.ts` | NUI callbacks that client scripts register for the NUI page   | `AmericasmNuiCallbacks`  | Client, NUI page       |
-| `src/client/ui-messages.d.ts`   | Messages client scripts send to their pages                   | `AmericasmNuiMessages`   | Client, NUI page       |
+| File                                  | Declare here                                                  | Interface                | Seen by                |
+| ------------------------------------- | ------------------------------------------------------------- | ------------------------ | ---------------------- |
+| `src/shared/types/events.d.ts`        | Events that shared scripts handle                             | `AmericasmSharedEvents`  | Client, shared, server |
+| `src/client/types/events.d.ts`        | Events that client scripts handle                             | `AmericasmClientEvents`  | Client                 |
+| `src/server/types/events.d.ts`        | Events that server scripts handle                             | `AmericasmServerEvents`  | Server                 |
+| `src/shared/types/exports.d.ts`       | Exports that shared scripts register                          | `AmericasmSharedExports` | Client, shared, server |
+| `src/client/types/exports.d.ts`       | Exports that client scripts register                          | `AmericasmClientExports` | Client                 |
+| `src/server/types/exports.d.ts`       | Exports that server scripts register                          | `AmericasmServerExports` | Server                 |
+| `src/shared/types/global-state.d.ts`  | `GlobalState` keys your resource reads or writes, on any side | `AmericasmGlobalState`   | Client, shared, server |
+| `src/client/types/nui-callbacks.d.ts` | NUI callbacks that client scripts register for the NUI page   | `AmericasmNuiCallbacks`  | Client, NUI page       |
+| `src/client/types/ui-messages.d.ts`   | Messages client scripts send to their pages                   | `AmericasmNuiMessages`   | Client, NUI page       |
 
-Declare each event or export once, by the side that handles or registers it, not by the side that triggers or calls it. For example, the server triggers `americasm-tstl-template:pong` and the client handles it, so it is declared in `src/client/events.d.ts`:
+Declare each event or export once, by the side that handles or registers it, not by the side that triggers or calls it. For example, the server triggers `americasm-tstl-template:pong` and the client handles it, so it is declared in `src/client/types/events.d.ts`:
 
 ```ts
 interface AmericasmClientEvents {
@@ -119,7 +119,7 @@ interface AmericasmSharedExports {
 }
 ```
 
-NUI callbacks have a `payload`, what the page sends and the handler gets as `data`, and a `reply`, what the handler passes to `cb`. Leave out `payload` when the page sends nothing. `tsconfig.ui.json` includes `src/client/nui-callbacks.d.ts` too, so `RegisterNUICallback` in the client and `AmericasmNuiCallback` and `AmericasmNuiReply` in the page share the same types:
+NUI callbacks have a `payload`, what the page sends and the handler gets as `data`, and a `reply`, what the handler passes to `cb`. Leave out `payload` when the page sends nothing. `tsconfig.ui.json` includes `src/client/types/nui-callbacks.d.ts` too, so `RegisterNUICallback` in the client and `AmericasmNuiCallback` and `AmericasmNuiReply` in the page share the same types:
 
 ```ts
 interface AmericasmNuiCallbacks {
@@ -127,7 +127,7 @@ interface AmericasmNuiCallbacks {
 }
 ```
 
-Messages are declared by `type`: each entry is the message's `data`, and the message is `{ type, data }`. The same messages cover `SendNUIMessage`, `SendLoadingScreenMessage` and `SendDuiMessage`. `tsconfig.ui.json` includes `src/client/ui-messages.d.ts` too, so `SendNUIMessage` in the client takes only declared messages, and `onClient` in the page knows each message's `data`:
+Messages are declared by `type`: each entry is the message's `data`, and the message is `{ type, data }`. The same messages cover `SendNUIMessage`, `SendLoadingScreenMessage` and `SendDuiMessage`. `tsconfig.ui.json` includes `src/client/types/ui-messages.d.ts` too, so `SendNUIMessage` in the client takes only declared messages, and `onClient` in the page knows each message's `data`:
 
 ```ts
 interface AmericasmNuiMessages {
