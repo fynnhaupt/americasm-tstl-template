@@ -43,6 +43,11 @@ mkdirSync(outDir, { recursive: true });
 copy('dist');
 copy('resource.toml');
 
+// Optional: only resources with streamed assets have this folder.
+if (existsSync(join(root, 'stream'))) {
+  copy('stream');
+}
+
 for (const entry of readdirSync(root, { withFileTypes: true })) {
   if (entry.isFile() && ALWAYS_INCLUDED.test(entry.name)) {
     copy(entry.name);

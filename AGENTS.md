@@ -20,7 +20,8 @@ There are no tests.
 - `src/shared/` — shared script, entry `main.ts`, bundled to `dist/shared.lua`; its declaration files are in `src/shared/types/`
 - `src/server/` — server script, entry `main.ts`, bundled to `dist/server.lua`; its declaration files are in `src/server/types/`
 - `src/ui/` — NUI page (Vite root), built to `dist/ui/`
-- `scripts/` — Node build helpers: `clean.ts` removes `dist/`, `pack.ts` copies `dist/`, `resource.toml`, README and license into `build/`
+- `stream/` — streamed assets, optional; copied into `build/` when it exists and declared under `[stream]` in `resource.toml`
+- `scripts/` — Node build helpers: `clean.ts` removes `dist/`, `pack.ts` copies `dist/`, `stream/` (if present), `resource.toml`, README and license into `build/`
 - `resource.toml` — the resource manifest; see https://americasm.tech/docs#manifest
 - `tsconfig.*.json` — one project per target: `client`, `shared`, `server` (TSTL), `ui` (Vite), `node` (`vite.config.ts` and `scripts/`)
 
