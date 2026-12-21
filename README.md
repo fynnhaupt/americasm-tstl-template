@@ -62,6 +62,7 @@ Releases are made with [Changesets](https://github.com/changesets/changesets):
 | `src/server/`   | Server script, entry `main.ts`                     | `dist/server.lua`  |
 | `src/ui/`       | NUI page (React)                                   | `dist/ui/`         |
 | `resource.toml` | Resource manifest                                  | Copied to `build/` |
+| `stream/`       | Streamed assets, optional                          | Copied to `build/` |
 | `scripts/`      | Build helpers that clean `dist/` and pack `build/` |                    |
 
 Each script folder is a separate TypeScript project with only its own side's types, so client functions are not available in server code, and the other way round. Each folder is bundled into one Lua file, starting from its `main.ts`.
@@ -69,6 +70,13 @@ Each script folder is a separate TypeScript project with only its own side's typ
 The scripts run as Lua, not JavaScript: use the AmericasM API and the language features TypeScriptToLua supports, not Node.js or browser APIs. See TypeScriptToLua's [caveats](https://typescripttolua.github.io/docs/caveats).
 
 If you add files the resource needs at runtime, list them in `resource.toml`. Its format is described in the [manifest docs](https://americasm.tech/docs#manifest).
+
+To ship streamed assets, put them in a `stream/` folder in the root. `pnpm build` copies it to `build/` when it exists. Also declare the assets in `resource.toml`:
+
+```toml
+[stream]
+assets = ["stream/**/*"]
+```
 
 ## Types
 
