@@ -199,8 +199,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0
       '@americasm-sdk/tstl-types':
-        specifier: ^1.0.2
-        version: 1.0.2(@typescript-to-lua/language-extensions@1.19.0)
+        specifier: ^1.0.3
+        version: 1.0.3(@typescript-to-lua/language-extensions@1.19.0)
       '@babel/core':
         specifier: ^8.1.9
         version: 8.1.9
@@ -282,8 +282,8 @@ packages:
   '@americasm-sdk/ts-types@0.1.0':
     resolution: {integrity: sha512-NdzgHTJrpcp5JD7rKTlWdgmgSuXeg6jlEAa2EF1TtpYd5fi42R52oWrWEytVBBW0D+1QPimmMr/PJ1XgJUkQ9w==}
 
-  '@americasm-sdk/tstl-types@1.0.2':
-    resolution: {integrity: sha512-7YheltOs3SU38XC+7NIViMk2ClDV9KdaJ4YMXKNaG0rNcMRO9Y8ypU/Br5jCAMRobizX7r2VIBCMiAzncnNDNA==}
+  '@americasm-sdk/tstl-types@1.0.3':
+    resolution: {integrity: sha512-pNJqCgtl0ibvzPDiIWRU0qmdfy0BC2tVrf9Xy8ZKWPZ64QRT3MQl6TJA/8VGYgvk4G5Lb3D4nW2y7ICDjgteZg==}
     peerDependencies:
       '@typescript-to-lua/language-extensions': ^1.19.0
 
@@ -1697,7 +1697,7 @@ snapshots:
 
   '@americasm-sdk/ts-types@0.1.0': {}
 
-  '@americasm-sdk/tstl-types@1.0.2(@typescript-to-lua/language-extensions@1.19.0)':
+  '@americasm-sdk/tstl-types@1.0.3(@typescript-to-lua/language-extensions@1.19.0)':
     dependencies:
       '@typescript-to-lua/language-extensions': 1.19.0
 
